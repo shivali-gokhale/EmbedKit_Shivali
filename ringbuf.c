@@ -20,81 +20,6 @@ uint8_t RingBuffer_Count(RingBuffer *rb);
 int RingBuffer_IsFull(RingBuffer *rb);
 int RingBuffer_IsEmpty(RingBuffer *rb);
 
-
-// Initialize the buffer
-void RingBuffer_Init(RingBuffer *rb)
-{
-    rb->head = 0;
-    rb->tail = 0;
-    rb->count = 0;
-}
-
-
-// Write data into the buffer
-int RingBuffer_Write(RingBuffer *rb, uint8_t value)
-{
-    if (rb->count == BUFFER_SIZE)
-    {
-        return 0;   // Buffer is full
-    }
-
-    rb->data[rb->head] = value;
-
-    rb->head = (rb->head + 1) % BUFFER_SIZE;
-    rb->count++;
-
-    return 1;   // Write successful
-}
-
-
-// Read data from the buffer
-int RingBuffer_Read(RingBuffer *rb, uint8_t *value)
-{
-    if (rb->count == 0)
-    {
-        return 0;   // Buffer is empty
-    }
-
-    *value = rb->data[rb->tail];
-
-    rb->tail = (rb->tail + 1) % BUFFER_SIZE;
-    rb->count--;
-
-    return 1;   // Read successful
-}
-
-
-// Get number of bytes stored in buffer
-uint8_t RingBuffer_Count(RingBuffer *rb)
-{
-    return rb->count;
-}
-
-
-// Check if buffer is full
-int RingBuffer_IsFull(RingBuffer *rb)
-{
-    if (rb->count == BUFFER_SIZE)
-    {
-        return 1;
-    }
-
-    return 0;
-}
-
-
-// Check if buffer is empty
-int RingBuffer_IsEmpty(RingBuffer *rb)
-{
-    if (rb->count == 0)
-    {
-        return 1;
-    }
-
-    return 0;
-}
-
-
 // Main function
 int main(void)
 {
@@ -196,6 +121,69 @@ int main(void)
     if (result == 0)
     {
         printf("[READ] (empty) -> FAIL (buffer empty)\n");
+    }
+
+    return 0;
+}
+
+// Initialize the buffer
+void RingBuffer_Init(RingBuffer *rb)
+{
+    rb->head = 0;
+    rb->tail = 0;
+    rb->count = 0;
+}
+// Write data into the buffer
+int RingBuffer_Write(RingBuffer *rb, uint8_t value)
+{
+    if (rb->count == BUFFER_SIZE)
+    {
+        return 0;   // Buffer is full
+    }
+
+    rb->data[rb->head] = value;
+
+    rb->head = (rb->head + 1) % BUFFER_SIZE;
+    rb->count++;
+
+    return 1;   // Write successful
+}
+// Read data from the buffer
+int RingBuffer_Read(RingBuffer *rb, uint8_t *value)
+{
+    if (rb->count == 0)
+    {
+        return 0;   // Buffer is empty
+    }
+
+    *value = rb->data[rb->tail];
+
+    rb->tail = (rb->tail + 1) % BUFFER_SIZE;
+    rb->count--;
+
+    return 1;   // Read successful
+}
+// Get number of bytes stored in buffer
+uint8_t RingBuffer_Count(RingBuffer *rb)
+{
+    return rb->count;
+}
+// Check if buffer is full
+int RingBuffer_IsFull(RingBuffer *rb)
+{
+    if (rb->count == BUFFER_SIZE)
+    {
+        return 1;
+    }
+
+    return 0;
+}
+// Check if buffer is empty
+int RingBuffer_IsEmpty(RingBuffer *rb)
+{
+    if (rb->count == 0)
+    {
+        return 1;
     }
 
     return 0;
