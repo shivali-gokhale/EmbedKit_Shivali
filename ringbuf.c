@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdint.h>
 
@@ -12,7 +11,6 @@ typedef struct
     uint8_t tail;
     uint8_t count;
 } RingBuffer;
-
 
 // Function declarations
 void RingBuffer_Init(RingBuffer *rb);
