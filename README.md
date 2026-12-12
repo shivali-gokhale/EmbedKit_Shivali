@@ -6,14 +6,13 @@ Embedded C Assignment
 I have implemented a circular buffer in C to store and read 8-bit data. The buffer has a fixed size of 8 bytes.
 
 ## Features
-- Initialize the buffer.
-- Write one byte into the buffer.
-- Read one byte from the buffer.
-- Check the number of bytes stored.
-- Check whether the buffer is full.
-- Check whether the buffer is empty.
-- Prevent overwriting data when the buffer is full.
-- Handle read operation when the buffer is empty.
+- Write multiple bytes into the buffer.
+- Display the buffer count after each operation.
+- Check full and empty buffer conditions.
+- Handle write attempts when the buffer is full.
+- Read data in FIFO order.
+- Reuse freed buffer positions.
+- Handle read attempts when the buffer is empty.
 
 ## Technologies Used
 - Programming Language: C
